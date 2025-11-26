@@ -1,0 +1,49 @@
+<div class="container">
+  <!-- Loading Spinner -->
+  <div *ngIf="loading" class="loading">
+    <p>Loading restaurant details...</p>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="error" class="error">
+    <p>{{ error }}</p>
+    <button class="btn btn-secondary" (click)="goBack()">Go Back</button>
+  </div>
+
+  <!-- Restaurant Details -->
+  <div *ngIf="!loading && !error && restaurant" class="detail-wrapper">
+    <!-- Back Button -->
+    <button class="btn-back" (click)="goBack()">← Back to List</button>
+
+    <!-- Restaurant Image -->
+    <div class="image-container">
+      <img [src]="restaurant.imageUrl" [alt]="restaurant.name" class="restaurant-image">
+    </div>
+
+    <!-- Restaurant Info -->
+    <div class="info-section">
+      <h1>{{ restaurant.name }}</h1>
+      
+      <div class="detail-item">
+        <span class="label">Cuisine:</span>
+        <span class="value cuisine-badge">{{ restaurant.cuisine }}</span>
+      </div>
+
+      <div class="detail-item">
+        <span class="label">Address:</span>
+        <span class="value">{{ restaurant.address }}</span>
+      </div>
+
+      <div class="detail-item">
+        <span class="label">Restaurant ID:</span>
+        <span class="value">{{ restaurant.id }}</span>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button class="btn btn-edit" (click)="editRestaurant()">✏️ Edit</button>
+        <button class="btn btn-delete" (click)="deleteRestaurant()">🗑️ Delete</button>
+      </div>
+    </div>
+  </div>
+</div>

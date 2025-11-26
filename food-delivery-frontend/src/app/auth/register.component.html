@@ -1,0 +1,62 @@
+<div class="login-wrap">
+    <h2>Create your account</h2>
+
+    <div class="login-card">
+        <h2>Sign up</h2>
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+            <label class="field">
+                <span>Name</span>
+                <input type="text" formControlName="name" placeholder="Your name" />
+                <small class="error" *ngIf="form.controls.name.touched && form.controls.name.invalid">
+                    Name is required.
+                </small>
+            </label>
+
+            <label class="field">
+                <span>Email</span>
+                <input type="email" formControlName="email" placeholder="you@example.com" />
+                <small class="error" *ngIf="form.controls.email.touched && form.controls.email.invalid">
+                    Enter a valid email.
+                </small>
+            </label>
+
+            <label class="field">
+                <span>Password</span>
+                <input type="password" formControlName="password" placeholder="Choose a password" />
+                <small class="error" *ngIf="form.controls.password.touched && form.controls.password.invalid">
+                    Password is required.
+                </small>
+            </label>
+
+            <label class="field">
+                <span>Role</span>
+                <select formControlName="role">
+                    <option value="CUSTOMER">Customer</option>
+                    <option value="ADMIN">Admin</option>
+                    <option value="DELIVERY_AGENT">Delivery Agent</option>
+                </select>
+            </label>
+
+            <div class="actions">
+                <button class="btn" type="submit" [disabled]="loading">Create account</button>
+            </div>
+
+            <p class="server-error" *ngIf="error">{{ error }}</p>
+            <p class="loading" *ngIf="loading">Creating account…</p>
+        </form>
+
+        <!-- <p class="link">
+      Already have an account? <a routerLink="/login">Sign in</a>
+    </p> -->
+        <!-- register.component.html -->
+        <p>
+            Already have an account?
+            <a routerLink="/login">Sign in</a>
+        </p>
+
+        
+
+    </div>
+</div>

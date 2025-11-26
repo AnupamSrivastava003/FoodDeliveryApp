@@ -1,0 +1,14 @@
+<nav class="navbar">
+  <div class="nav-left">
+  </div>
+
+  <div class="nav-right">
+    <!-- When user IS NOT logged in -->
+    <a *ngIf="!authService.isLoggedIn()" routerLink="/login">Login</a>
+    <a *ngIf="!authService.isLoggedIn()" routerLink="/register">Register</a>
+
+    <!-- When user IS logged in -->
+    <a *ngIf="authService.isLoggedIn()" routerLink="/restaurants">Restaurants</a>
+    <a *ngIf="authService.isLoggedIn()" (click)="logout()">Logout</a>
+  </div>
+</nav>

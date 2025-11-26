@@ -1,0 +1,51 @@
+<div class="container">
+  <!-- Restaurant Header -->
+  <div class="restaurant-header" *ngIf="restaurant">
+  <button class="btn-back" (click)="goBack()">← Back to Restaurants</button>
+  
+  <div class="restaurant-info-header">
+    <h1>{{ restaurant.name }} - Menu</h1>
+    <p class="cuisine-tag">{{ restaurant.cuisine }}</p>
+  </div>
+  
+  <button class="btn-add-menu" (click)="addMenuItem()">+ Add Menu Item</button>
+</div>
+
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    <p>Loading menu items...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error" class="error">
+    <p>{{ error }}</p>
+  </div>
+
+  <!-- Menu Items Grid -->
+  <div *ngIf="!loading && !error" class="menu-grid">
+    <div *ngFor="let item of menuItems" class="menu-card">
+      <div class="menu-card-header">
+        <h3>{{ item.name }}</h3>
+        <span class="veg-badge" [class.non-veg]="!item.veg">
+          {{ item.veg ? '🟢 Veg' : '🔴 Non-Veg' }}
+        </span>
+      </div>
+      
+      <div class="menu-card-body">
+        <p class="price">₹{{ item.price }}</p>
+      </div>
+
+      <div class="menu-card-actions">
+        <button class="btn-edit" (click)="editMenuItem(item.id)">✏️ Edit</button>
+        <button class="btn-delete" (click)="deleteMenuItem(item.id)">🗑️ Delete</button>
+      </div>
+    </div>
+
+    <!-- No Menu Items -->
+    <div *ngIf="menuItems.length === 0" class="no-items">
+      <p>📋 No menu items available.</p>
+      <button class="btn-add-menu" (click)="addMenuItem()">Add First Menu Item</button>
+    </div>
+  </div>
+</div>

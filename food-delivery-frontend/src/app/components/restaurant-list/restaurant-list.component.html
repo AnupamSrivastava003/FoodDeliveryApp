@@ -1,0 +1,145 @@
+<div class="container">
+  <!-- Restaurant Page Header Card -->
+  <div class="restaurant-header-card">
+
+    <!-- Left Section -->
+    <div class="header-left">
+      <h1 class="page-title">🍽️ Restaurants <span class="admin-label">Admin Panel</span></h1>
+    </div>
+  </div>
+
+
+  <div class="header-bar">
+
+    <div class="left-controls">
+      <button class="btn-add" routerLink="/profile">Profile</button>
+      <button class="btn-add" routerLink="/add-restaurant">+ Add New Restaurant</button>
+    </div>
+
+    <div class="right-controls">
+      <button class="btn-logout" (click)="logout()">Logout</button>
+    </div>
+
+  </div>
+
+
+
+
+
+  <!-- Search and Filter Section -->
+  <div class="filter-section" *ngIf="!loading && !error">
+    <div class="search-box">
+      <input type="text" [(ngModel)]="searchTerm" (ngModelChange)="onSearchChange()"
+        placeholder="🔍  Search by name or address..." class="search-input">
+    </div>
+
+    <div class="filter-box">
+      <select [(ngModel)]="selectedCuisine" (ngModelChange)="onCuisineChange()" class="cuisine-select">
+        <option value="">Select Cuisines</option>
+        <option *ngFor="let cuisine of cuisineTypes" [value]="cuisine">
+          {{ cuisine }}
+        </option>
+      </select>
+    </div>
+
+    <button class="btn-clear" (click)="clearFilters()" *ngIf="searchTerm || selectedCuisine">
+      Clear Filters
+    </button>
+  </div>
+
+  <!-- Results Count -->
+  <div class="results-info" *ngIf="!loading && !error">
+    <p>Showing {{ filteredRestaurants.length }} of {{ restaurants.length }} restaurants</p>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="loading" class="loading">
+    <p>Loading restaurants...</p>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="error" class="error">
+    <p>{{ error }}</p>
+  </div>
+
+  <!-- Restaurant List -->
+  <div *ngIf="!loading && !error" class="restaurant-grid">
+
+    <div *ngFor="let restaurant of filteredRestaurants" class="restaurant-card"
+      [routerLink]="['/restaurant', restaurant.id]">
+
+      <img [src]="restaurant.imageUrl" [alt]="restaurant.name" class="restaurant-image">
+
+      <div class="restaurant-info">
+        <h2>{{ restaurant.name }}</h2>
+
+        <!-- Cuisine with food icon -->
+        <p class="cuisine">
+          🍽️ {{ restaurant.cuisine }}
+        </p>
+
+        <!-- Address with location icon -->
+        <p class="address">
+          📍 {{ restaurant.address }}
+        </p>
+
+        <div class="button-container">
+          <button class="btn-menu" [routerLink]="['/menu', restaurant.id]" (click)="$event.stopPropagation()">
+            📋 Menu
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+
+
+    <!-- No restaurants found -->
+    <div *ngIf="filteredRestaurants.length === 0 && restaurants.length > 0" class="no-results">
+      <p>😕 No restaurants found matching your criteria.</p>
+      <button class="btn-clear" (click)="clearFilters()">Clear Filters</button>
+    </div>
+
+    <!-- No restaurants at all -->
+    <div *ngIf="restaurants.length === 0" class="no-restaurants">
+      <p>No restaurants available at the moment.</p>
+      <button class="btn-add" routerLink="/add-restaurant">Add Your First Restaurant</button>
+    </div>
+  </div>
+
+
+  <div style="padding-top: 40px;">
+
+    <h2 style="text-align: center; margin-bottom: 30px;">Revenue Analysis</h2>
+
+    <div style="display: flex; gap: 20px; justify-content: center;">
+
+      <div
+        style="flex: 1; max-width: 250px; background: #f8f8f8; padding: 20px; border-radius: 10px; text-align: center;">
+        <h4>Total Orders</h4>
+        <p style="font-size: 28px; font-weight: bold; margin: 10px 0;">3</p>
+      </div>
+
+      <div
+        style="flex: 1; max-width: 250px; background: #f8f8f8; padding: 20px; border-radius: 10px; text-align: center;">
+        <h4>Total Revenue</h4>
+        <p style="font-size: 28px; font-weight: bold; margin: 10px 0;">₹ 2900</p>
+      </div>
+
+    </div>
+
+    <!-- Refresh Button -->
+    <div style="text-align: center; margin-top: 30px;">
+      <button
+        style="padding: 10px 20px; font-size: 16px; border: none; border-radius: 8px; background-color: #4CAF50; color: white; cursor: pointer;">
+        Refresh Data
+      </button>
+    </div>
+
+  </div>
+
+
+
+
+
+</div>

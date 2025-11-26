@@ -1,0 +1,39 @@
+<div class="login-wrap">
+  <h2>Welcome to Food Delivery App</h2>
+
+  <div class="login-card">
+    <h2>Sign in</h2>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <label class="field">
+        <span>Email</span>
+        <input type="email" formControlName="email" placeholder="you@example.com" />
+        <small class="error" *ngIf="form.controls.email.touched && form.controls.email.invalid">
+          Enter a valid email.
+        </small>
+      </label>
+
+      <label class="field">
+        <span>Password</span>
+        <input type="password" formControlName="password" placeholder="Your password" />
+        <small class="error" *ngIf="form.controls.password.touched && form.controls.password.invalid">
+          Password is required.
+        </small>
+      </label>
+
+      <div class="actions">
+        <button class="btn" type="submit" [disabled]="loading">Sign in</button>
+      </div>
+
+      <p class="server-error" *ngIf="error">{{ error }}</p>
+      <p class="loading" *ngIf="loading">Signing in…</p>
+    </form>
+
+    <!-- ADD REGISTER LINK HERE -->
+    <p class="register-link">
+      Don't have an account?
+      <a routerLink="/register">Create an account</a>
+    </p>
+
+  </div>
+</div>

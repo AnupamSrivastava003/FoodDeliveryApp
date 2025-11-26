@@ -1,0 +1,79 @@
+<div class="container">
+  <div class="form-wrapper">
+    <h1>Add New Restaurant</h1>
+
+    <!-- Success Message -->
+    <div *ngIf="submitted" class="success-message">
+      <p>✓ Restaurant added successfully! Redirecting...</p>
+    </div>
+
+    <!-- Error Message -->
+    <div *ngIf="error" class="error-message">
+      <p>{{ error }}</p>
+    </div>
+
+    <!-- Form -->
+    <form *ngIf="!submitted" (ngSubmit)="onSubmit()" #restaurantForm="ngForm">
+      
+      <div class="form-group">
+        <label for="name">Restaurant Name *</label>
+        <input 
+          type="text" 
+          id="name" 
+          name="name"
+          [(ngModel)]="restaurant.name" 
+          required
+          placeholder="Enter restaurant name"
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label for="cuisine">Cuisine Type *</label>
+        <input 
+          type="text" 
+          id="cuisine" 
+          name="cuisine"
+          [(ngModel)]="restaurant.cuisine" 
+          required
+          placeholder="e.g., Italian, Chinese, Indian"
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label for="address">Address *</label>
+        <textarea 
+          id="address" 
+          name="address"
+          [(ngModel)]="restaurant.address" 
+          required
+          placeholder="Enter complete address"
+          rows="3"
+          class="form-control"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="imageUrl">Image URL *</label>
+        <input 
+          type="url" 
+          id="imageUrl" 
+          name="imageUrl"
+          [(ngModel)]="restaurant.imageUrl" 
+          required
+          placeholder="https://example.com/image.jpg"
+          class="form-control">
+        <small class="hint">Enter a valid image URL (https://...)</small>
+      </div>
+
+      <!-- Image Preview -->
+      <div *ngIf="restaurant.imageUrl" class="image-preview">
+        <label>Image Preview:</label>
+        <img [src]="restaurant.imageUrl" alt="Preview" (error)="$any($event.target).src='https://via.placeholder.com/300x200?text=Invalid+Image'">
+      </div>
+
+      <div class="button-group">
+        <button type="submit" class="btn btn-primary">Add Restaurant</button>
+        <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
